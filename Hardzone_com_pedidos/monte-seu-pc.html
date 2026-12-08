@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monte seu PC | Hardzone</title>
+    <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="monte-seu-pc.css">
+    
+    <link rel="stylesheet" href="whatsapp.css">
+      <link rel="icon" type="image/png" href="img/hardzone-icon.png">
+    <link rel="stylesheet" href="marca.css">
+</head>
+  <body>
+    <div class="topbar">
+      <div class="wrap"><span>🚀 Monte seu setup do seu jeito</span><span><a href="trabalho.html">Voltar para a loja</a></span>
+      </div>
+    </div>
+    <header class="main">
+      <div class="wrap head-row"><a href="trabalho.html" class="logo"><img class="brand-image" src="img/hardzone-logo.png" alt="Hardzone"></a>
+        <div class="builder-header"><strong>MONTE SEU PC</strong><small>Escolha as peças e acompanhe o total em tempo real</small>
+        </div>
+        <div class="actions"><a href="pedidos.html"><small>Acompanhe seus</small><b>Pedidos</b></a><a href="trabalho.html"><small>Voltar à</small><b>Loja</b></a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap pc-builder">
+      <section class="builder-intro">
+        <div><span class="eyebrow">HARDZONE PC BUILDER</span>
+<h1>Monte seu PC</h1>
+<p>Selecione os componentes, confira a compatibilidade básica e monte sua configuração.</p>
+        </div>
+        <div class="builder-chip">🧩 Compatibilidade básica</div>
+      </section>
+      <div class="builder-layout">
+        <section class="builder-parts">
+          <div class="builder-section-head">
+<h2>Configuração</h2><button id="clearBuild" class="text-button">Limpar montagem</button>
+          </div>
+          <div id="builderSlots" class="builder-slots">
+          </div>
+          <div class="builder-notice" id="compatNotice">Selecione os componentes. A compatibilidade de soquete e tipo de memória será verificada quando houver informações identificáveis no nome do produto.</div>
+          <div class="builder-actions"><button id="addBuildCart" class="builder-add" disabled>Adicionar montagem ao carrinho</button><button id="saveBuild" class="builder-save">Salvar configuração neste navegador</button>
+          </div>
+        </section>
+        <aside class="builder-summary">
+<h2>Resumo da montagem</h2>
+          <div class="summary-total" id="buildTotal">R$ 0,00</div><small>Preço estimado no Pix (10% OFF)</small>
+          <div class="summary-line"><span>Preço normal</span><b id="buildRegular">R$ 0,00</b>
+          </div>
+          <div class="summary-line"><span>Economia no Pix</span><b id="buildSaving">R$ 0,00</b>
+          </div>
+          <div class="progress-label"><span>Status do PC</span><b id="buildProgressText">0 de 8 peças</b>
+          </div>
+          <div class="progress-track"><span id="buildProgress"></span>
+          </div>
+<p class="summary-hint" id="buildHint">Escolha as peças obrigatórias para completar sua montagem.</p>
+          <div class="summary-items" id="summaryItems">
+          </div>
+          <div class="power-estimate"><span>⚡ Consumo estimado</span><b id="powerEstimate">Aguardando componentes</b>
+          </div>
+<p class="summary-disclaimer">Valores e especificações são demonstrativos do catálogo local. Confirme os detalhes técnicos e a compatibilidade antes da compra. A montagem não representa teste físico das peças.</p>
+        </aside>
+      </div>
+    </main>
+    <div class="picker" id="componentPicker" hidden>
+      <div class="picker-backdrop" data-close-picker>
+      </div>
+      <section class="picker-panel" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+        <div class="picker-head">
+          <div><small>SELECIONE UM COMPONENTE</small>
+<h2 id="pickerTitle">Escolher peça</h2>
+          </div><button id="closePicker" aria-label="Fechar">✕</button>
+        </div><input id="pickerSearch" type="search" placeholder="Buscar por nome ou modelo">
+        <div class="picker-results" id="pickerResults">
+        </div>
+      </section>
+    </div>
+    <script src="catalog-data.js"></script>
+    <script src="monte-seu-pc.js"></script>
+
+    <a class="whatsapp-float" href="https://wa.me/5511948016995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Hardzone%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp" title="Fale conosco pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.49 14.76L2 22l5.39-1.42A9.82 9.82 0 1 0 12.04 2zm0 17.9a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.19.84.85-3.11-.2-.32a8.1 8.1 0 1 1 6.96 3.9zm4.45-6.06c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.47-.39-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.7 2.59 4.12 3.63.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></a>
+  </body></html>

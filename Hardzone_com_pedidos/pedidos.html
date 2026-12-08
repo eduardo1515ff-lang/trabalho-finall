@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15151a">
+    <title>Meus pedidos | Hardzone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stylePEDIDOS.css">
+    
+    <link rel="stylesheet" href="whatsapp.css">
+      <link rel="icon" type="image/png" href="img/hardzone-icon.png">
+    <link rel="stylesheet" href="marca.css">
+</head>
+  <body>
+    <header class="orders-header">
+      <div class="orders-header-inner">
+        <a class="logo" href="trabalho.html"><img class="brand-image" src="img/hardzone-logo.png" alt="Hardzone"></a>
+        <a class="orders-back" href="trabalho.html">← Voltar para a loja</a>
+      </div>
+    </header>
+
+    <main class="orders-page">
+      <div class="orders-heading">
+        <div>
+          <div class="orders-kicker">Minha conta</div>
+          <h1>Meus pedidos</h1>
+          <p>Acompanhe os produtos e o status das suas compras.</p>
+        </div>
+        <a class="orders-back" href="trabalho.html">Continuar comprando →</a>
+      </div>
+
+      <div class="order-success" id="orderSuccess" hidden aria-live="polite">
+        <strong>✓ Pedido registrado com sucesso!</strong>
+        <p>Seu pedido foi registrado e está aguardando a confirmação do pagamento. <code id="successOrderNumber"></code>
+</p>
+      </div>
+
+      <section class="orders-list" id="ordersList" aria-live="polite">
+      </section>
+
+      <div class="orders-actions">
+        <a class="orders-primary" href="trabalho.html">Continuar comprando</a>
+        <button class="orders-secondary" id="clearOrders" type="button">Apagar pedidos</button>
+      </div>
+    </main>
+
+    <footer class="orders-footer">
+      Hardzone · Meus pedidos
+    </footer>
+
+
+    <script>
+    "use strict";
+    // Chave de armazenamento local para pedidos (versão de demonstração)
+    const ORDERS_KEY = "hardzone_orders_demo_v1";
+    const money = value => Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, character => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[character]));
+    }
+    function safeImage(value) {
+        const url = String(value || "");
+        return /^https?:\/\//i.test(url) || /^\.\.?\//.test(url) ? url : "";
+    }
+    function readOrders() {
+        try {
+            const value = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+            return Array.isArray(value) ? value : [];
+        }
+        catch {
+            return [];
+        }
+    }
+    function render() {
+        const orders = readOrders();
+        const target = document.getElementById("ordersList");
+        const clearButton = document.getElementById("clearOrders");
+        const successBox = document.getElementById("orderSuccess");
+        const requestedOrder = new URLSearchParams(location.search).get("pedido");
+        const highlightedOrder = orders.find(order => order.id === requestedOrder);
+        if (highlightedOrder) {
+            successBox.hidden = false;
+            document.getElementById("successOrderNumber").textContent = `Pedido ${highlightedOrder.id}`;
+        }
+        else {
+            successBox.hidden = true;
+        }
+        clearButton.hidden = orders.length === 0;
+        if (!orders.length) {
+            target.innerHTML = `
+              <div class="orders-empty">
+                <div class="orders-empty-icon" aria-hidden="true">🛒</div>
+                <h2>Nenhum pedido por aqui ainda</h2>
+                <p>Adicione produtos ao carrinho e clique em “Finalizar compra” para criar um pedido de teste.</p>
+                <a class="orders-primary" href="trabalho.html">Ir para a loja</a>
+              </div>`;
+            return;
+        }
+        target.innerHTML = orders.map(order => {
+            const date = new Date(order.createdAt);
+            const formattedDate = Number.isNaN(date.getTime())
+                ? "Data indisponível"
+                : date.toLocaleString("pt-BR", {
+                    dateStyle: "short", timeStyle: "short"
+                });
+            const isNew = order.id === requestedOrder;
+            const items = (Array.isArray(order.items) ? order.items : []).map(item => {
+                const image = safeImage(item.image);
+                const thumbnail = image
+                    ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">`
+                    : escapeHTML(item.emoji || "📦");
+                return `
+                <div class="order-product">
+                  <div class="order-product-thumb">${thumbnail}</div>
+                  <div class="order-product-info">
+                    <strong>${escapeHTML(item.name || "Produto")}</strong>
+                    <small>Quantidade: ${Number(item.quantity) || 0} × ${money(item.unitPrice)}</small>
+                  </div>
+                  <b>${money(item.subtotal)}</b>
+                </div>`;
+            }).join("");
+            const total = Number(order.total) || 0;
+            const pixTotal = Number.isFinite(Number(order.pixTotal)) ? Number(order.pixTotal) : total * 0.9;
+            return `
+              <article class="order-card${isNew ? " is-new" : ""}">
+                <div class="order-card-head">
+                  <div>
+                    <span class="order-number">Pedido ${escapeHTML(order.id || "sem número")}</span>
+                    <span class="order-date">Realizado em ${formattedDate}</span>
+                  </div>
+                  <span class="order-status">AGUARDANDO PAGAMENTO</span>
+                </div>
+                <div class="order-products">${items || "<p>Itens do pedido indisponíveis.</p>"}</div>
+                <div class="order-card-foot">
+                  <span>Pagamento pendente</span>
+                  <div>
+                    <span>Total do pedido</span>
+                    <strong>${money(total)}</strong>
+                    <small>No Pix (10% OFF): ${money(pixTotal)}</small>
+                  </div>
+                </div>
+                <div class="order-disclaimer">O pedido foi recebido. O status será atualizado após a confirmação do pagamento.</div>
+              </article>`;
+        }).join("");
+    }
+    document.getElementById("clearOrders").addEventListener("click", () => {
+        if (confirm("Apagar todos os pedidos salvos neste navegador?")) {
+            localStorage.removeItem(ORDERS_KEY);
+            const url = new URL(location.href);
+            url.searchParams.delete("pedido");
+            history.replaceState(null, "", url.pathname);
+            render();
+        }
+    });
+    window.addEventListener("storage", event => {
+        if (event.key === ORDERS_KEY)
+            render();
+    });
+    render();
+    </script>
+
+    <a class="whatsapp-float" href="https://wa.me/5511948016995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Hardzone%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp" title="Fale conosco pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.49 14.76L2 22l5.39-1.42A9.82 9.82 0 1 0 12.04 2zm0 17.9a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.19.84.85-3.11-.2-.32a8.1 8.1 0 1 1 6.96 3.9zm4.45-6.06c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.47-.39-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.7 2.59 4.12 3.63.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></a>
+  </body>
+</html>

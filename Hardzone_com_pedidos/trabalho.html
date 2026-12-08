@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hardzone | Hardware, Periféricos e Gamer</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    .logo-circular {
+      width: 150px;
+      /* Defina a largura que desejar */
+      height: 150px;
+      /* A altura DEVE ser igual à largura */
+      border-radius: 50%;
+      /* Corta as bordas em formato de círculo perfeito */
+      object-fit: cover;
+      /* Garante que a imagem se ajuste sem distorcer */
+    }
+    </style>
+
+    
+    <link rel="stylesheet" href="whatsapp.css">
+    <link rel="stylesheet" href="institucional.css">
+      <link rel="icon" type="image/png" href="img/hardzone-icon.png">
+    <link rel="stylesheet" href="marca.css">
+</head>
+  <body>
+
+    <div class="topbar">
+      <div class="wrap">
+        <span>🚚 Frete grátis acima de <b>R$ 3.000</b> para todo o Brasil</span>
+        <span>Atendimento: <b>seg a sex, 9h às 18h</b></span>
+      </div>
+    </div>
+
+    <header class="main">
+      <div class="wrap head-row">
+        <button type="button" class="hz-menu-toggle" id="hzMenuToggle" aria-label="Abrir menu" aria-controls="hzMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <a href="#" class="logo" id="logoHome"><img class="brand-image" src="img/hardzone-logo.png" alt="Hardzone"></a>
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="O que você procura? Ex.: RTX 5070, SSD 1TB, monitor 144Hz" aria-label="Buscar produtos" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </form>
+
+        <div class="actions">
+          <a href="login.html"><small>Olá, faça seu</small><b>Login ou Cadastro</b></a>
+          <a href="pedidos.html"><small>Acompanhe seus</small><b>Pedidos</b></a>
+          <button type="button" class="cart" id="cartBtn" aria-label="Abrir carrinho" aria-haspopup="dialog">🛒 <b>Carrinho</b><i id="cartCount">0</i></button>
+        </div>
+      </div>
+    </header>
+
+    <dialog id="hzMenu" class="hz-menu" aria-labelledby="hzMenuTitle">
+    <div class="hz-menu-head">
+<h2 id="hzMenuTitle">Menu Hardzone</h2><button type="button" id="hzMenuClose" aria-label="Fechar menu">×</button>
+    </div>
+    <nav aria-label="Menu lateral">
+      <a href="trabalho.html">Início</a>
+      <a href="login.html">Login ou Cadastro</a>
+      <a href="pedidos.html">Meus pedidos</a>
+      <a href="monte-seu-pc.html">Monte seu PC</a>
+      <h3>Categorias</h3>
+      <a href="#ofertas" data-category="placa de video">Placas de vídeo</a>
+      <a href="#ofertas" data-category="processador">Processadores</a>
+      <a href="#ofertas" data-category="placa mae">Placas-mãe</a>
+      <a href="#ofertas" data-category="memoria ram">Memórias RAM</a>
+      <a href="#ofertas" data-category="ssd">SSD e HD</a>
+      <a href="#ofertas" data-category="monitor">Monitores</a>
+      <a href="#ofertas" data-category="teclado">Teclados</a>
+      <a href="#ofertas" data-category="mouse">Mouses</a>
+      <a href="#ofertas" data-category="headset">Headsets</a>
+      <a href="#ofertas" data-category="braco articulado">Braços articulados</a>
+      <a href="#ofertas" data-category="gabinete">Gabinetes</a>
+      <a href="#ofertas" data-category="cooler">Coolers</a>
+    </nav>
+    </dialog>
+
+    <main class="wrap">
+
+      <!-- resultados da busca -->
+      <section class="block" id="results" hidden aria-live="polite">
+        <div class="sec-head">
+          <h3 id="resultsTitle">
+</h3>
+          <button type="button" id="clearSearch">Limpar busca</button>
+        </div>
+        <div class="grid" id="gridResults">
+        </div>
+        <div class="empty" id="emptyBox" hidden>
+          <b>Nenhum produto encontrado</b>
+          <p>Confira a ortografia ou tente termos mais gerais.</p>
+          <div class="sugg">
+            <button type="button" data-q="placa de video">Placa de vídeo</button>
+            <button type="button" data-q="ssd">SSD</button>
+            <button type="button" data-q="monitor">Monitor</button>
+            <button type="button" data-q="mouse">Mouse</button>
+            <button type="button" data-q="processador">Processador</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- página inicial -->
+      <div id="home">
+
+        <div class="hero">
+          <div class="slider" id="slider" aria-roledescription="carrossel">
+            <div class="slide s1 on">
+<h2>Placas de vídeo com até 20% OFF</h2>
+<p>As melhores GPUs para jogar em 4K, com 12x sem juros.</p><a class="btn" href="#">Ver ofertas</a>
+              <div class="art">🎮</div>
+            </div>
+            <div class="slide s2">
+<h2>Monte seu PC do zero</h2>
+<p>Processadores, placas-mãe e memórias com preço de atacado.</p><a class="btn" href="#">Monte o seu</a>
+              <div class="art">🖥️</div>
+            </div>
+            <div class="slide s3">
+<h2>Setup gamer completo</h2>
+<p>Teclados, mouses e headsets das melhores marcas.</p><a class="btn" href="#">Conferir</a>
+              <div class="art">🎧</div>
+            </div>
+            <button class="arrow l" aria-label="Anterior">‹</button>
+            <button class="arrow r" aria-label="Próximo">›</button>
+            <div class="dots">
+            </div>
+          </div>
+          <div class="side">
+            <a class="b1" href="#" data-emoji="💾"><b>SSD NVMe a partir de R$ 249</b><span>Velocidade que você sente</span></a>
+            <a class="b2" href="#" data-emoji="🖱️"><b>Periféricos em até 12x</b><span>Mouses, teclados e mousepads</span></a>
+          </div>
+        </div>
+
+        <div class="perks">
+          <div class="perk"><em>💳</em>
+            <div><b>12x sem juros</b><small>em todo o site</small>
+            </div>
+          </div>
+          <div class="perk"><em>⚡</em>
+            <div><b>10% OFF no Pix</b><small>pagamento à vista</small>
+            </div>
+          </div>
+          <div class="perk"><em>🚚</em>
+            <div><b>Envio em 24h</b><small>para todo o Brasil</small>
+            </div>
+          </div>
+          <div class="perk"><em>🛡️</em>
+            <div><b>Compra segura</b><small>garantia em todos os produtos</small>
+            </div>
+          </div>
+        </div>
+        <!-- categorias -->
+        <section class="block">
+          <div class="sec-head">
+<h3>Categorias</h3><a href="#">Ver todas</a>
+          </div>
+          <div class="cat-grid">
+            <a class="cat" href="#ofertas" data-category="placa de video"><em><img src="img/produtos/gpu.webp" alt="Placa de vídeo"></em>Placas de vídeo</a>
+            <a class="cat" href="#ofertas" data-category="processador"><em><img src="img/produtos/processador.webp" alt="Processador"></em>Processadores</a>
+            <a class="cat" href="#ofertas" data-category="placa mae"><em><img src="img/produtos/placa-mae.webp" alt="Placa-mãe"></em>Placas-mãe</a>
+            <a class="cat" href="#ofertas" data-category="memoria ram"><em><img src="img/produtos/memoria-ram.webp" alt="Memória RAM"></em>Memórias RAM</a>
+            <a class="cat" href="#ofertas" data-category="ssd"><em><img src="img/produtos/ssd.webp" alt="SSD"></em>SSD e HD</a>
+            <a class="cat" href="#ofertas" data-category="monitor"><em><img src="img/produtos/monitor.webp" alt="Monitor"></em>Monitores</a>
+            <a class="cat" href="#ofertas" data-category="teclado"><em><img src="img/produtos/teclado.webp" alt="Teclado"></em>Teclados</a>
+            <a class="cat" href="#ofertas" data-category="mouse"><em><img src="img/produtos/mouse.webp" alt="Mouse"></em>Mouses</a>
+            <a class="cat" href="#ofertas" data-category="headset"><em><img src="img/produtos/headset.webp" alt="Headset"></em>Headsets</a>
+            <a class="cat" href="#ofertas" data-category="braco articulado"><em><img src="img/produtos/braco-articulado.webp" alt="Braço articulado"></em>Braços articulados</a>
+            <a class="cat" href="#ofertas" data-category="gabinete"><em><img src="img/produtos/gabinete.webp" alt="Gabinete"></em>Gabinetes</a>
+            <a class="cat" href="#ofertas" data-category="cooler"><em><img src="img/produtos/watercooler.webp" alt="Water cooler"></em>Coolers</a>
+          </div>
+        </section>
+
+
+        <section class="block catalog-count-block">
+          <div class="sec-head">
+<h3>Explore nosso catálogo</h3><span class="catalog-count">Mais de 130 produtos disponíveis no catálogo</span>
+          </div>
+          <p class="catalog-intro">Hardware, componentes, periféricos e acessórios para montar seu setup.</p>
+        </section>
+
+        <section class="block" id="ofertas">
+          <div class="sec-head">
+            <h3>Ofertas relâmpago <span class="timer" id="timer"><span>00</span><span>00</span><span>00</span></span>
+</h3>
+            <a href="#">Ver todas</a>
+          </div>
+          <div class="grid" id="gridOfertas">
+          </div>
+        </section>
+
+        <div class="promo">
+          <div>
+<h3>Black Friday antecipada: descontos de até 40%</h3>
+<p>Faça login para resgatar seu cupom promocional.</p>
+          </div>
+          <a id="couponButton" href="login.html?cupom=1">Quero meu cupom</a>
+          <p id="couponStatus" role="status" hidden>
+</p>
+        </div>
+
+        <section class="block">
+          <div class="sec-head">
+<h3>Mais vendidos</h3><a href="#">Ver todos</a>
+          </div>
+          <div class="grid" id="gridTop">
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+<h3>Mais produtos para seu setup</h3><a href="#ofertas">Ver ofertas</a>
+          </div>
+          <div class="grid" id="gridNovidades">
+          </div>
+        </section>
+
+        <section class="block">
+          <div class="sec-head">
+<h3>Marcas parceiras</h3>
+          </div>
+          <div class="brands">
+            <div>NVIDIA</div>
+            <div>AMD</div>
+            <div>INTEL</div>
+            <div>ASUS</div>
+            <div>KINGSTON</div>
+            <div>CORSAIR</div>
+          </div>
+        </section>
+
+      </div><!-- /home -->
+    </main>
+
+    <div class="news">
+      <div class="wrap">
+        <div><b style="font-size:18px">Receba ofertas exclusivas</b><br><small style="color:#b5b5be">Cadastre seu e-mail e fique por dentro dos lançamentos.</small>
+        </div>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Cadastrado!'">
+          <input type="email" placeholder="Seu melhor e-mail" required aria-label="E-mail">
+          <button type="submit">Cadastrar</button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        <div class="fgrid">
+          <div><a href="trabalho.html" class="logo" style="font-size:24px"><img class="brand-image" src="img/hardzone-logo.png" alt="Hardzone"></a>
+            <p style="margin-top:12px;max-width:280px">Loja fictícia de hardware criada como exemplo de layout de e-commerce. Os produtos e preços são ilustrativos.</p>
+          </div>
+          <div>
+<h5>Institucional</h5>
+            <ul>
+              <li><a href="sobre-nos.html">Sobre nós</a>
+              </li>
+              <li><a href="trabalhe-conosco.html">Trabalhe conosco</a>
+              </li>
+              <li><a href="privacidade.html">Política de privacidade</a>
+              </li>
+              <li><a href="termos.html">Termos de uso</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+<h5>Ajuda</h5>
+            <ul>
+              <li><a href="atendimento.html">Central de atendimento</a>
+              </li>
+              <li><a href="trocas.html">Trocas e devoluções</a>
+              </li>
+              <li><a href="entrega.html">Prazos de entrega</a>
+              </li>
+              <li><a href="pagamento.html">Formas de pagamento</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+<h5>Minha conta</h5>
+            <ul>
+              <li><a href="pedidos.html">Meus pedidos</a>
+              </li>
+              <li><a href="login.html">Entrar na minha conta</a>
+              </li>
+              <li><a href="desejos.html">Lista de desejos</a>
+              </li>
+              <li><a href="rastrear.html">Rastrear pedido</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copy">© 2026 Hardzone. Todos os direitos reservados. </div>
+      </div>
+    </footer>
+
+    <!-- carrinho (gaveta lateral) -->
+    <div class="overlay" id="cartOverlay" hidden>
+    </div>
+    <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+      <div class="drawer-head">
+        <h3 id="cartTitle">Meu carrinho</h3>
+        <button type="button" class="close" id="cartClose" aria-label="Fechar carrinho">✕</button>
+      </div>
+
+      <div class="ship" id="shipBox">
+        <p id="shipMsg">
+</p>
+        <div class="bar"><span id="shipBar"></span>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="cartItems">
+      </div>
+
+      <div class="drawer-foot" id="cartFoot">
+        <div class="row"><span>Subtotal</span><b id="cartSubtotal">R$ 0,00</b>
+        </div>
+        <div class="row pixrow"><span>No Pix (10% OFF)</span><b id="cartPix">R$ 0,00</b>
+        </div>
+        <div class="row small"><span>ou em até 12x de</span><span id="cartInst">R$ 0,00</span>
+        </div>
+        <button type="button" class="checkout" id="checkoutBtn">Finalizar compra</button>
+        <button type="button" class="clear" id="clearCart">Esvaziar carrinho</button>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+
+    <script>
+    document.querySelectorAll("[data-category]").forEach(el => el.addEventListener("click", () => {
+        const input = document.getElementById("searchInput");
+        input.value = el.dataset.category;
+        document.getElementById("searchForm").dispatchEvent(new Event("submit", {
+            bubbles: true, cancelable: true
+        }));
+    }));
+    </script>
+
+    <script src="pedidos.js"></script>
+
+    <script src="menu.js"></script>
+
+    <script src="cupom.js"></script>
+
+    <a class="whatsapp-float" href="https://wa.me/5511948016995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Hardzone%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp" title="Fale conosco pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.49 14.76L2 22l5.39-1.42A9.82 9.82 0 1 0 12.04 2zm0 17.9a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.19.84.85-3.11-.2-.32a8.1 8.1 0 1 1 6.96 3.9zm4.45-6.06c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.47-.39-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.7 2.59 4.12 3.63.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></a>
+    <script src="institucional.js"></script>
+  </body>
+</html>

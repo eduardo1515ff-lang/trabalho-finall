@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#15151a">
+    <title>Entrar | Hardzone</title>
+    
+    <link rel="stylesheet" href="styleLOGIN.css">
+    <script src="login.js" defer></script>
+
+    <link rel="stylesheet" href="whatsapp.css">
+      <link rel="icon" type="image/png" href="img/hardzone-icon.png">
+    <link rel="stylesheet" href="marca.css">
+</head>
+  <body>
+    <main class="login-page">
+      <section class="login-shell" aria-label="Área de acesso à conta">
+        <aside class="login-aside">
+          <div><a href="trabalho.html" class="logo"><img class="brand-image" src="img/hardzone-logo.png" alt="Hardzone"></a>
+            <div class="eyebrow">Sua experiência gamer começa aqui</div>
+            <h1>Bem-vindo de volta à sua zona.</h1>
+            <p>Acesse sua conta para acompanhar pedidos, salvar seus produtos favoritos e aproveitar uma experiência de compra mais prática.</p>
+            <div class="login-benefits">
+              <span><b>✓</b> Acompanhe seus pedidos</span>
+              <span><b>✓</b> Seus dados em um só lugar</span>
+              <span><b>✓</b> Ofertas e novidades</span>
+              <span><b>✓</b> Mais praticidade nas compras</span>
+            </div>
+          </div>
+
+          <div class="aside-foot">HARDZONE · HARDWARE E PERIFÉRICOS</div>
+        </aside>
+
+        <div class="login-form-area">
+          <a class="back-link" href="trabalho.html">← Voltar para a loja</a>
+          <h2>Entrar na sua conta</h2>
+          <p class="form-intro">Informe seus dados para continuar.</p>
+          <p id="couponNotice" class="coupon-notice" hidden>Faça login para resgatar seu cupom. Use dados fictícios nesta demonstração.</p>
+          <form class="account-form" id="loginForm">
+            <div>
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="text" placeholder="voce@exemplo.com" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="password">Senha</label>
+              <div class="password-wrap">
+                <input id="password" name="password" type="password" placeholder="Digite sua senha" autocomplete="off" required>
+                <button class="password-toggle" type="button" id="togglePassword" aria-label="Mostrar senha">Mostrar</button>
+              </div>
+            </div>
+            <div class="login-options">
+              <label class="remember"><input type="checkbox" name="remember"> Manter conectado</label>
+              <a href="#" id="forgotPassword">Esqueci minha senha</a>
+            </div>
+            <div class="login-message" id="loginMessage" role="status" aria-live="polite">
+            </div>
+            <button class="login-submit" type="submit">Entrar</button>
+          </form>
+          <p class="switch-account">Ainda não tem uma conta? <a href="#" id="createAccount">Criar cadastro</a>
+</p>
+          <p class="login-security"><span>●</span> Acesse sua conta Hardzone</p>
+        </div>
+      </section>
+      <div class="texto" id="texto">
+        <span>Atendimento: <b>seg a sex, 9h às 18h</b></span>
+      </div>
+
+    </main>
+
+    <a class="whatsapp-float" href="https://wa.me/5511948016995?text=Ol%C3%A1%21%20Vim%20pelo%20site%20Hardzone%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener noreferrer" aria-label="Fale conosco pelo WhatsApp" title="Fale conosco pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.82 9.82 0 0 0-8.49 14.76L2 22l5.39-1.42A9.82 9.82 0 1 0 12.04 2zm0 17.9a8.08 8.08 0 0 1-4.12-1.13l-.3-.18-3.19.84.85-3.11-.2-.32a8.1 8.1 0 1 1 6.96 3.9zm4.45-6.06c-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.19-.47-.39-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.83-.84 2.02 0 1.19.86 2.34.98 2.5.12.16 1.7 2.59 4.12 3.63.58.25 1.03.4 1.38.51.58.18 1.11.15 1.53.09.47-.07 1.43-.58 1.63-1.15.2-.56.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg></a>
+  </body>
+</html>

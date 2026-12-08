@@ -1,0 +1,116 @@
+.info-page {
+    --bg: #0f0f13;
+    --surface: #1a1a20;
+    --text: #f1f1f4;
+    --muted: #aaaab5;
+    --border: #303039;
+}
+.info-header {
+    background: #15151a;
+    color: #fff;
+    padding: 22px 0;
+}
+.info-header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+.info-main {
+    padding-top: 32px;
+    padding-bottom: 48px;
+    min-height: 65vh;
+}
+.info-hero {
+    background: linear-gradient(120deg,#19191f,#651919,#e5322d);
+    padding: 38px;
+    border-radius: 12px;
+    color: white;
+}
+.info-hero small {
+    letter-spacing: 2px;
+}
+.info-hero h1 {
+    font-size: clamp(28px,5vw,44px);
+    margin-top: 12px;
+}
+.info-content {
+    padding: 32px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+.info-content p {
+    margin: 12px 0 20px;
+    max-width: 85ch;
+    line-height: 1.7;
+}
+.info-content h2 {
+    margin-top: 24px;
+}
+.info-lead {
+    font-size: 22px;
+    font-weight: 600;
+}
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+.info-grid article {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+}
+.info-note {
+    color: var(--muted);
+    font-size: 14px;
+}
+.info-button {
+    display: inline-block;
+    background: #e5322d;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+.info-link {
+    text-decoration: underline;
+}
+.info-form {
+    display: grid;
+    gap: 8px;
+    max-width: 400px;
+}
+.info-form input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+}
+.wish-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #25252c;
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+}
+.wish-toggle[aria-pressed="true"] {
+    color: #ff5757;
+}
+@media(max-width:600px) {
+    .info-content,.info-hero {
+        padding: 22px;
+    }
+}
+

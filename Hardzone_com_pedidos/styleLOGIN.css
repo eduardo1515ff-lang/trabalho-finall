@@ -1,0 +1,280 @@
+/* Hardzone — login exclusivo */
+:root {
+    color-scheme: dark;
+    --text: #fff;
+    --muted: #e8dce0;
+    --border: #a7a3a5;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--text);
+    background: linear-gradient(125deg, #593a4b 0%, #80303b 42%, #c52b37 100%);
+}
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px 24px;
+}
+.login-shell {
+    width: min(100%, 1280px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px #18000855;
+}
+.login-aside {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 52px 44px 46px;
+    min-height: 650px;
+    background: linear-gradient(145deg, #35313e 0%, #501c24 40%, #9b1116 72%, #ff241d 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.login-aside::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    right: -125px;
+    bottom: -155px;
+    border: 1px solid #ffffff25;
+    box-shadow: 0 0 0 35px #ffffff16, 0 0 0 72px #ffffff0c;
+}
+.login-aside .logo {
+    color: #b74aff;
+    font-size: 30px;
+    font-weight: 700;
+    text-decoration: underline;
+}
+.login-aside .eyebrow {
+    margin-top: 70px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+.login-aside h1 {
+    font-size: clamp(32px, 3.4vw, 48px);
+    line-height: 1.1;
+    margin: 14px 0;
+    max-width: 540px;
+}
+.login-aside p {
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 450px;
+    margin: 0;
+}
+.login-benefits {
+    display: grid;
+    gap: 13px;
+    margin-top: 32px;
+}
+.login-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+.login-benefits b {
+    display: grid;
+    place-items: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 8px;
+    background: #ffffff35;
+    flex-shrink: 0;
+}
+.aside-foot {
+    font-size: 12px;
+    margin-top: 44px;
+}
+.login-form-area {
+    background: linear-gradient(145deg, #0c0c10, #07070b);
+    padding: 45px 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+.back-link {
+    color: #e8dce0;
+    font-size: 13px;
+    align-self: flex-start;
+    margin-bottom: 24px;
+}
+.login-form-area h2 {
+    font-size: clamp(26px, 2.5vw, 35px);
+    margin: 0 0 12px;
+}
+.form-intro {
+    font-size: 15px;
+    margin: 0 0 26px;
+}
+.account-form {
+    display: grid;
+    gap: 17px;
+}
+.account-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+.account-form input:not([type=checkbox]) {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #383838;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+.account-form input::placeholder {
+    color: #eee;
+    opacity: 1;
+}
+.account-form input:focus-visible {
+    outline: 2px solid #d59cff;
+    outline-offset: 2px;
+}
+.password-wrap {
+    position: relative;
+}
+.password-wrap input:not([type=checkbox]) {
+    padding-right: 95px;
+}
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid #eee;
+    background: #555;
+    color: white;
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 9px;
+    cursor: pointer;
+}
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+.account-form .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+.remember input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #b74aff;
+}
+.login-options a, .switch-account a {
+    color: white;
+    font-weight: 700;
+}
+.login-submit {
+    width: 100%;
+    border: 2px solid #eee;
+    border-radius: 7px;
+    padding: 13px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+.login-submit:hover {
+    background: #ffffff18;
+}
+a:focus-visible, button:focus-visible {
+    outline: 2px solid #d59cff;
+    outline-offset: 3px;
+}
+.login-message {
+    display: none;
+    padding: 11px 13px;
+    border-radius: 7px;
+    background: #e5322d20;
+    border: 1px solid #e5322d80;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.login-message.show {
+    display: block;
+}
+.switch-account, .login-security {
+    text-align: center;
+    font-size: 14px;
+    margin: 22px 0 0;
+}
+.login-security {
+    font-size: 12px;
+    margin-top: 25px;
+}
+.texto {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 16px;
+}
+@media (max-width: 760px) {
+    .login-page {
+        padding: 20px 12px;
+    }
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+    .login-aside {
+        min-height: 0;
+        padding: 30px 24px;
+    }
+    .login-aside .eyebrow {
+        margin-top: 30px;
+    }
+    .login-aside h1 {
+        font-size: 34px;
+    }
+    .login-form-area {
+        padding: 34px 24px;
+    }
+    .aside-foot {
+        margin-top: 30px;
+    }
+}
+.coupon-notice {
+    padding: 12px;
+    border: 1px solid #e5322d;
+    border-radius: 8px;
+    color: #fff;
+    background: #641b20;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+.coupon-notice[hidden] {
+    display: none;
+}
+
